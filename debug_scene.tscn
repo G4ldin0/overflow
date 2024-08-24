@@ -1,0 +1,67 @@
+[gd_scene load_steps=6 format=3 uid="uid://v0luqdeibdni"]
+
+[ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://spritesheet.png" id="1_0d15t"]
+[ext_resource type="Script" path="res://entities/Controller.gd" id="1_sq52r"]
+[ext_resource type="Script" path="res://entities/grid/Grid.gd" id="3_6tqft"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f66h8"]
+resource_name = "sprites"
+texture = ExtResource("1_0d15t")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/custom_data_0 = 1
+2:0/0 = 0
+2:0/0/custom_data_0 = 2
+3:0/0 = 0
+3:0/0/custom_data_0 = 3
+4:0/0 = 0
+4:0/0/custom_data_0 = 4
+5:0/0 = 0
+5:0/0/custom_data_0 = 5
+6:0/0 = 0
+6:0/0/custom_data_0 = 6
+7:0/0 = 0
+7:0/0/custom_data_0 = 7
+8:0/0 = 0
+8:0/0/custom_data_0 = 8
+0:1/0 = 0
+0:1/0/custom_data_0 = -1
+1:1/0 = 0
+1:1/0/custom_data_0 = 1
+2:1/0 = 0
+2:1/0/custom_data_0 = 2
+3:1/0 = 0
+3:1/0/custom_data_0 = 3
+4:1/0 = 0
+4:1/0/custom_data_0 = 4
+5:1/0 = 0
+5:1/0/custom_data_0 = 5
+6:1/0 = 0
+6:1/0/custom_data_0 = 6
+7:1/0 = 0
+7:1/0/custom_data_0 = 7
+8:1/0 = 0
+8:1/0/custom_data_0 = 8
+
+[sub_resource type="TileSet" id="TileSet_bs6bt"]
+tile_offset_axis = 1
+tile_size = Vector2i(128, 128)
+custom_data_layer_0/name = "id"
+custom_data_layer_0/type = 2
+sources/1 = SubResource("TileSetAtlasSource_f66h8")
+
+[node name="DebugScene" type="Node2D"]
+script = ExtResource("1_sq52r")
+
+[node name="Grid" type="TileMap" parent="."]
+unique_name_in_owner = true
+position = Vector2(247, 68)
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("TileSet_bs6bt")
+format = 2
+layer_0/name = "base"
+layer_0/tile_data = PackedInt32Array(0, 1, 1, 65536, 1, 1, 131072, 1, 1, 1, 1, 1, 65537, 1, 1, 131073, 1, 1, 2, 1, 1, 65538, 1, 1, 131074, 1, 1)
+layer_1/name = "locks"
+layer_1/tile_data = PackedInt32Array()
+script = ExtResource("3_6tqft")
