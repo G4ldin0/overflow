@@ -1,0 +1,96 @@
+[gd_scene load_steps=2 format=3 uid="uid://cav1wbnrvn5ur"]
+
+[sub_resource type="GDScript" id="GDScript_7lgkc"]
+resource_name = "Layer"
+script/source = "extends CanvasLayer
+
+@onready var cor:ColorRect = %cor
+@onready var titulo:Label = %titulo
+
+func activate(nome:String, color:int):
+	visible = true
+	titulo.text = nome + \" é e vencedore!\"
+	match color:
+		1: cor.color = Color(1, 0, 0)
+		2: cor.color = Color(1, 0.4, 0)
+		3: cor.color = Color(1, 0.84, 0)
+		4: cor.color = Color(0.71, 1, 0)
+		5: cor.color = Color(0, 1, 0.56)
+		6: cor.color = Color(0, 0.58, 1)
+		7: cor.color = Color(0.28, 0, 1)
+		8: cor.color = Color(1, 0, 0.86)
+
+
+
+func _on_sair_pressed():
+	pass # Replace with function body.
+"
+
+[node name="winLayer" type="CanvasLayer"]
+script = SubResource("GDScript_7lgkc")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="background" type="ColorRect" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.188235, 0.188235, 0.188235, 0.729412)
+
+[node name="sair" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -62.0
+offset_top = 57.0
+offset_right = 62.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Voltar ao inicio"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -114.0
+offset_right = 206.0
+offset_bottom = -47.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cor" type="ColorRect" parent="Control/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="Control/HBoxContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+
+[node name="titulo" type="Label" parent="Control/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Jogador X ganhou"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Control/sair" to="." method="_on_sair_pressed"]
