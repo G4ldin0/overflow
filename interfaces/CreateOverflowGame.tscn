@@ -1,14 +1,86 @@
-[gd_scene format=3 uid="uid://1ujh8m6qr0mf"]
+[gd_scene load_steps=2 format=3 uid="uid://1ujh8m6qr0mf"]
+
+[sub_resource type="GDScript" id="GDScript_is2x3"]
+script/source = "extends Control
+
+var gameScene := preload(\"res://interfaces/debug_scene.tscn\").instantiate()
+const PLAYER_DEF = preload(\"res://entities/UI/playerDef.tscn\")
+var HOME_MENU = load(\"res://interfaces/Menu.tscn\")
+
+var gridSize:Vector2i
+var players:Array[PlayerRef] = []
+
+func _on_start_button_pressed():
+	if (!gridSize):
+		print('selecione um tamanho')
+		get_tree().create_tween().tween_property(%gridLabel, \"modulate\", Color.WHITE, 0.4).from(Color.RED).set_ease(Tween.EASE_OUT)
+		return
+		
+	if players.size() < 2:
+		print('adicione jogadores')
+		get_tree().create_tween().tween_property($addPlayer, \"modulate\", Color.WHITE, 0.4).from(Color.RED).set_ease(Tween.EASE_OUT)	
+		return
+	
+	for i in range(0, players.size()):
+		if !players[i].name:
+			print(\"adicione nome aos jogadores\")
+			get_tree().create_tween().tween_property(%HFlowContainer.get_child(i).get_child(1), \"modulate\", Color.WHITE, 0.4).from(Color.RED).set_ease(Tween.EASE_OUT)
+			return
+		
+		if players[i].color == 0:
+			print(\"adicione uma cor ao jogador\")
+			get_tree().create_tween().tween_property(%HFlowContainer.get_child(i).get_child(2), \"modulate\", Color.WHITE, 0.4).from(Color.RED).set_ease(Tween.EASE_OUT)
+			return
+		
+	get_tree().current_scene.set_process(false)
+	get_tree().current_scene.visible = false
+	
+	gameScene.init_state(players, gridSize)
+	get_tree().root.add_child(gameScene)
+	queue_free()
+
+
+func _hande_grid_size_pressed(s:Vector2i):
+	gridSize = s
+	%gridLabel.text = \"tamanho escolhido: \" + str(s.x) + \"x\" + str(s.y)
+	
+
+func _on_add_player_pressed():
+	if (players.size() < 4):
+		var newPlayer:PlayerRef = PlayerRef.new()
+		var newNode:Node = PLAYER_DEF.instantiate()
+		newNode.get_child(4).pressed.connect(func(): 
+			newNode.queue_free()
+			players.pop_back()
+			)
+		newNode.get_child(2).get_popup().id_pressed.connect(func(id):
+			for i in players:
+				if i.color == id:
+					return
+			newPlayer.color = id
+			newNode.get_child(3).color = Enums.colorsArray[id]
+			)
+		newNode.player = newPlayer
+		players.append(newPlayer)
+		%HFlowContainer.add_child(newNode)
+
+
+func _on_go_back_pressed():
+	get_tree().change_scene_to_packed(HOME_MENU)
+"
 
 [node name="CreateOverflowGame" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+script = SubResource("GDScript_is2x3")
 
 [node name="title" type="Label" parent="."]
 layout_mode = 1
@@ -26,75 +98,15 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 96
 text = "OVERFLOW"
 
-[node name="TableSize" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_left = 681.0
+offset_top = 312.5
+offset_right = 682.0
+offset_bottom = 335.5
 
-[node name="Button" type="Button" parent="TableSize"]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "3x3"
-
-[node name="Button2" type="Button" parent="TableSize"]
-offset_left = 93.0
-offset_right = 129.0
-offset_bottom = 31.0
-text = "4x4
-"
-
-[node name="Control" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -22.0
-offset_top = 71.0
-offset_right = 18.0
-offset_bottom = 111.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="LineEdit" type="LineEdit" parent="Control"]
-layout_mode = 0
-offset_right = 67.0625
-offset_bottom = 31.0
-
-[node name="Label" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = -49.0
-offset_top = 2.0
-offset_right = -9.0
-offset_bottom = 25.0
-text = "nome
-"
-
-[node name="ColorRect" type="ColorRect" parent="Control"]
-layout_mode = 0
-offset_left = 78.0
-offset_top = -1.0
-offset_right = 118.0
-offset_bottom = 39.0
-
-[node name="MenuButton" type="MenuButton" parent="Control"]
-layout_mode = 0
-offset_left = 136.0
-offset_top = 4.0
-offset_right = 200.0
-offset_bottom = 35.0
-text = "cor"
-item_count = 1
-popup/item_0/text = "vermelho"
-popup/item_0/id = 0
-
-[node name="Button" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -108,5 +120,106 @@ offset_bottom = -22.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 48
-text = "Começar
+text = "Começar jogo
 "
+
+[node name="HFlowContainer" type="HFlowContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 252.0
+offset_top = 66.5
+offset_right = -252.0
+offset_bottom = 142.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="addPlayer" type="Button" parent="."]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+offset_left = 1116.0
+offset_top = 401.0
+offset_right = 1152.0
+offset_bottom = 456.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 34
+text = "+"
+
+[node name="VFlowContainer" type="HFlowContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -206.0
+offset_top = -76.5
+offset_right = -6.0
+offset_bottom = -45.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Button3x3" type="Button" parent="VFlowContainer"]
+layout_mode = 2
+text = "3x3"
+
+[node name="Button4x4" type="Button" parent="VFlowContainer"]
+layout_mode = 2
+text = "4x4
+"
+
+[node name="Button4x5" type="Button" parent="VFlowContainer"]
+layout_mode = 2
+text = "5x5
+"
+
+[node name="Button6x6" type="Button" parent="VFlowContainer"]
+layout_mode = 2
+text = "6x6
+"
+
+[node name="Button7x7" type="Button" parent="VFlowContainer"]
+layout_mode = 2
+text = "7x7
+"
+
+[node name="gridLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 8.0
+offset_top = -72.5
+offset_right = 242.0
+offset_bottom = -49.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "escolha um tamanho de mapa"
+
+[node name="goBack" type="Button" parent="."]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="addPlayer" to="." method="_on_add_player_pressed"]
+[connection signal="pressed" from="VFlowContainer/Button3x3" to="." method="_hande_grid_size_pressed" binds= [Vector2i(3, 3)]]
+[connection signal="pressed" from="VFlowContainer/Button4x4" to="." method="_hande_grid_size_pressed" binds= [Vector2i(4, 4)]]
+[connection signal="pressed" from="VFlowContainer/Button4x5" to="." method="_hande_grid_size_pressed" binds= [Vector2i(5, 5)]]
+[connection signal="pressed" from="VFlowContainer/Button6x6" to="." method="_hande_grid_size_pressed" binds= [Vector2i(6, 6)]]
+[connection signal="pressed" from="VFlowContainer/Button7x7" to="." method="_hande_grid_size_pressed" binds= [Vector2i(7, 7)]]
+[connection signal="pressed" from="goBack" to="." method="_on_go_back_pressed"]

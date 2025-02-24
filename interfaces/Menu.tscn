@@ -1,4 +1,19 @@
-[gd_scene format=3 uid="uid://nn0c4sws2mw7"]
+[gd_scene load_steps=2 format=3 uid="uid://nn0c4sws2mw7"]
+
+[sub_resource type="GDScript" id="GDScript_4m6sq"]
+script/source = "extends Control
+
+const CREATE_OVERFLOW_GAME = preload(\"res://interfaces/CreateOverflowGame.tscn\")
+const TUTORIAL = preload(\"res://interfaces/tutorial.tscn\")
+
+func _on_start_button_pressed():
+	get_tree().change_scene_to_packed(CREATE_OVERFLOW_GAME)
+
+
+func _on_tutorial_pressed():
+	get_tree().change_scene_to_packed(TUTORIAL)
+	
+"
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -9,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+script = SubResource("GDScript_4m6sq")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -24,9 +40,9 @@ offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 64
-text = "cuzinho"
+text = "Overflow"
 
-[node name="Button" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -40,4 +56,38 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 36
-text = "cuzinhoooo"
+text = "criar jogo
+"
+
+[node name="tutorial" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = 55.0
+offset_right = 86.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "tutorial"
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -23.0
+offset_right = 66.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "feito por: galdino"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="tutorial" to="." method="_on_tutorial_pressed"]

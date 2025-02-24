@@ -1,36 +1,41 @@
-[gd_scene load_steps=14 format=3 uid="uid://v0luqdeibdni"]
+[gd_scene load_steps=16 format=3 uid="uid://v0luqdeibdni"]
 
-[ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://assets/spritesheet.png" id="1_0d15t"]
-[ext_resource type="Script" path="res://entities/Controller.gd" id="1_sq52r"]
-[ext_resource type="Script" path="res://entities/Player.gd" id="2_vd6wt"]
-[ext_resource type="Script" path="res://entities/grid/Grid.gd" id="3_6tqft"]
-[ext_resource type="Script" path="res://Common/StateMachine/StateMachine.gd" id="4_ttai5"]
-[ext_resource type="PackedScene" uid="uid://cav1wbnrvn5ur" path="res://entities/UI/win_layer.tscn" id="6_f1r4k"]
+[ext_resource type="Script" path="res://entities/Controller.gd" id="1_ri6u8"]
+[ext_resource type="Script" path="res://entities/Player.gd" id="2_crmgs"]
+[ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://assets/spritesheet.png" id="3_mr2xw"]
+[ext_resource type="Shader" path="res://assets/grid.gdshader" id="3_vcht0"]
+[ext_resource type="Script" path="res://entities/grid/Grid.gd" id="4_jpjyw"]
+[ext_resource type="Script" path="res://Common/StateMachine/StateMachine.gd" id="5_b2j2j"]
+[ext_resource type="PackedScene" uid="uid://cav1wbnrvn5ur" path="res://entities/UI/win_layer.tscn" id="6_x2xlu"]
 
 [sub_resource type="Resource" id="Resource_dqhsl"]
-script = ExtResource("2_vd6wt")
+script = ExtResource("2_crmgs")
 name = "joaozinho"
 color = 3
 turn = false
 lock = Vector2i(-1, -1)
 
 [sub_resource type="Resource" id="Resource_3fvy6"]
-script = ExtResource("2_vd6wt")
+script = ExtResource("2_crmgs")
 name = "pedrinho"
 color = 6
 turn = false
 lock = Vector2i(-1, -1)
 
 [sub_resource type="Resource" id="Resource_a0vyh"]
-script = ExtResource("2_vd6wt")
+script = ExtResource("2_crmgs")
 name = "pedrinho"
 color = 5
 turn = false
 lock = Vector2i(-1, -1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h85d3"]
+shader = ExtResource("3_vcht0")
+shader_parameter/size = Vector2(6, 6)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f66h8"]
 resource_name = "sprites"
-texture = ExtResource("1_0d15t")
+texture = ExtResource("3_mr2xw")
 texture_region_size = Vector2i(128, 128)
 0:0/0 = 0
 1:0/0 = 0
@@ -104,11 +109,14 @@ func _state_input(event:InputEvent) -> void:
 		
 		var tile := controller_ref.grid.get_cell_tile_data(0, pos)
 		if tile != null:
-			if controller_ref.grid.get_cell_tile_data(1, pos) == null and controller_ref.players[controller_ref.playerSelected].lock == Vector2i(-1, -1):
+			if controller_ref.grid.get_cell_tile_data(1, pos) == null:
 				if  controller_ref.grid.add_color(
 						pos, 
 						controller_ref.players[controller_ref.playerSelected].color, 
 						true):
+					if(controller_ref.players[controller_ref.playerSelected].lock != Vector2i(-1, -1)):
+						controller_ref.grid.add_color(controller_ref.players[controller_ref.playerSelected].lock, -1, true)
+						controller_ref.lock(controller_ref.players[controller_ref.playerSelected].lock, false)
 					controller_ref.lock(pos, true)
 					controller_ref.pass_turn()
 					#print(tile.get_custom_data_by_layer_id(1))
@@ -116,22 +124,26 @@ func _state_input(event:InputEvent) -> void:
 "
 
 [node name="DebugScene" type="Node2D"]
-script = ExtResource("1_sq52r")
-players = Array[ExtResource("2_vd6wt")]([SubResource("Resource_dqhsl"), SubResource("Resource_3fvy6"), SubResource("Resource_a0vyh")])
+script = ExtResource("1_ri6u8")
+players = Array[ExtResource("2_crmgs")]([SubResource("Resource_dqhsl"), SubResource("Resource_3fvy6"), SubResource("Resource_a0vyh")])
 
 [node name="Grid" type="TileMap" parent="."]
 unique_name_in_owner = true
-position = Vector2(277, 80)
+material = SubResource("ShaderMaterial_h85d3")
 tile_set = SubResource("TileSet_bs6bt")
 format = 2
-layer_0/name = "base"
-layer_1/name = "locks"
-layer_1/tile_data = PackedInt32Array()
-script = ExtResource("3_6tqft")
+script = ExtResource("4_jpjyw")
+size = Vector2i(4, 4)
+
+[node name="base" type="TileMapLayer" parent="Grid"]
+tile_set = SubResource("TileSet_bs6bt")
+
+[node name="locks" type="TileMapLayer" parent="Grid"]
+tile_set = SubResource("TileSet_bs6bt")
 
 [node name="GameStates" type="Node" parent="."]
 unique_name_in_owner = true
-script = ExtResource("4_ttai5")
+script = ExtResource("5_b2j2j")
 
 [node name="setup" type="Node" parent="GameStates"]
 script = SubResource("GDScript_6s3yh")
@@ -140,15 +152,6 @@ script = SubResource("GDScript_6s3yh")
 script = SubResource("GDScript_4epc7")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="buttons" type="Control" parent="CanvasLayer"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-mouse_filter = 2
 
 [node name="UI" type="Control" parent="CanvasLayer"]
 unique_name_in_owner = true
@@ -160,9 +163,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="winLayer" parent="." instance=ExtResource("6_f1r4k")]
+[node name="winLayer" parent="." instance=ExtResource("6_x2xlu")]
 unique_name_in_owner = true
 visible = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+unique_name_in_owner = true
+zoom = Vector2(0.98, 0.98)
+
+[node name="buttons" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [connection signal="block_out" from="Grid" to="." method="_on_grid_block_out"]
 [connection signal="grid_finalized" from="Grid" to="." method="_handle_end_game"]

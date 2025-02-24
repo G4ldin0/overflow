@@ -21,15 +21,7 @@ var playerRef:PlayerRef
 func _ready():
 	playerNameLabel.text = playerRef.name
 	
-	match playerRef.color:
-		1: colorTexture.color = Color(1, 0, 0)
-		2: colorTexture.color = Color(1, 0.4, 0)
-		3: colorTexture.color = Color(1, 0.84, 0)
-		4: colorTexture.color = Color(0.71, 1, 0)
-		5: colorTexture.color = Color(0, 1, 0.56)
-		6: colorTexture.color = Color(0, 0.58, 1)
-		7: colorTexture.color = Color(0.28, 0, 1)
-		8: colorTexture.color = Color(1, 0, 0.86)
+	colorTexture.color = Enums.colorsArray[playerRef.color]
 	
 	update_turn(playerRef.turn)
 

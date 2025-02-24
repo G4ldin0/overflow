@@ -1,0 +1,109 @@
+[gd_scene load_steps=2 format=3 uid="uid://ydi2pe7ckgjo"]
+
+[sub_resource type="GDScript" id="GDScript_m3da7"]
+script/source = "extends Control
+
+var player:PlayerRef
+
+func _on_line_edit_text_changed(new_text: String):
+	player.name = new_text
+"
+
+[node name="Control" type="Control"]
+custom_minimum_size = Vector2(256, 36)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 256.0
+offset_bottom = 36.0
+script = SubResource("GDScript_m3da7")
+
+[node name="LineEdit" type="LineEdit" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 67.0625
+offset_bottom = 15.5
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.5
+offset_top = -11.5
+offset_right = -8.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "nome
+"
+
+[node name="MenuButton" type="MenuButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 2.0
+offset_top = -15.5
+offset_right = 66.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "cor"
+switch_on_hover = true
+item_count = 8
+popup/item_0/text = "vermelho"
+popup/item_0/id = 1
+popup/item_1/text = "laranja"
+popup/item_1/id = 2
+popup/item_2/text = "amarelo"
+popup/item_2/id = 3
+popup/item_3/text = "verde"
+popup/item_3/id = 4
+popup/item_4/text = "ciano"
+popup/item_4/id = 5
+popup/item_5/text = "azul"
+popup/item_5/id = 6
+popup/item_6/text = "roxo"
+popup/item_6/id = 7
+popup/item_7/text = "rosa"
+popup/item_7/id = 8
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 70.0
+offset_top = -10.0
+offset_right = 90.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -9.0
+offset_right = 118.0
+offset_bottom = 9.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "x"
+
+[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]

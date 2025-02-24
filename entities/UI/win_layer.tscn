@@ -7,23 +7,18 @@ script/source = "extends CanvasLayer
 @onready var cor:ColorRect = %cor
 @onready var titulo:Label = %titulo
 
+var home_screen:= load(\"res://interfaces/Menu.tscn\")
+
 func activate(nome:String, color:int):
 	visible = true
 	titulo.text = nome + \" é e vencedore!\"
-	match color:
-		1: cor.color = Color(1, 0, 0)
-		2: cor.color = Color(1, 0.4, 0)
-		3: cor.color = Color(1, 0.84, 0)
-		4: cor.color = Color(0.71, 1, 0)
-		5: cor.color = Color(0, 1, 0.56)
-		6: cor.color = Color(0, 0.58, 1)
-		7: cor.color = Color(0.28, 0, 1)
-		8: cor.color = Color(1, 0, 0.86)
+	cor.color = Enums.colorsArray[color]
 
 
 
 func _on_sair_pressed():
-	pass # Replace with function body.
+	get_parent().queue_free()
+	get_tree().change_scene_to_packed(home_screen)
 "
 
 [node name="winLayer" type="CanvasLayer"]
