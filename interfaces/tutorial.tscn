@@ -37,12 +37,29 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
+offset_left = -525.0
+offset_top = -218.0
+offset_right = 542.0
+offset_bottom = 299.375
 grow_horizontal = 2
 grow_vertical = 2
+text = "Para jogar este jogo, é necessário, ao menos, duas pessoas. Para isso, é preciso escolher o tamanho do mapa que desejam jogar, os nomes dos jogadores e quais cores querem usar.  
+
+O objetivo deste jogo é ser o último com blocos ainda no mapa, enquanto tenta fazer overflow com os blocos inimigos ou evitar o seu!
+
+O jogo em sí é dividido em duas etapas:
+1. Planejamento.
+Os jogadores revezam turnos para posicionar seus blocos no mapa, até que todos os espaços do mapa estejam preenchidos com as cores dos jogadores (ou preto, caso necessário).
+
+2. Ação.
+Os jogadores revezam turnos para agir. É possível fazer duas ações
+* mover flieira de blocos: ao selecionar uma das setas na borda do mapa, o jogador pode empurrar toda aquela linha ou coluna de blocos um espaço naquela direção. Se o ultimo bloco daquela fila não estiver vazio, acontece um OverFlow, ou seja, o jogador a qual pertence aquele bloco o perde. Não é possível mover uma fileira de blocos na direção contrária a movida no turno anterior.
+* bloquear fileiras: em seu turno é possível adicionar um cadeado em um espaço vazio, de modo que é impossível movê-lo em nenhuma das quatro direções. É possível movê-lo para outro espaço vazio vazio, ou tirá-lo do mapa apertando o botão na frente de seu nome.
+
+O jogo acaba quando só um dos jogadores tem blocos no mapa."
+horizontal_alignment = 1
+autowrap_mode = 2
+justification_flags = 42
 
 [node name="goBack" type="Button" parent="."]
 layout_mode = 0

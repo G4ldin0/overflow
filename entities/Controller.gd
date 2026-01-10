@@ -149,8 +149,6 @@ func _change_disabbled_button(new:Button):
 
 func _unhandled_input(event:InputEvent):
 	stateMachine._state_input(event)
-	if event is InputEventKey and event.unicode == int('S'):
-		win_layer.activate("teste", 2)
 
 func pass_turn():
 	turnos += 1

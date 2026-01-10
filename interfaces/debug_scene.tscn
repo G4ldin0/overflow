@@ -1,33 +1,27 @@
 [gd_scene load_steps=16 format=3 uid="uid://v0luqdeibdni"]
 
-[ext_resource type="Script" path="res://entities/Controller.gd" id="1_ri6u8"]
-[ext_resource type="Script" path="res://entities/Player.gd" id="2_crmgs"]
+[ext_resource type="Script" uid="uid://cei2q8refhgql" path="res://entities/Controller.gd" id="1_ri6u8"]
+[ext_resource type="Script" uid="uid://s2fwtgvnf4li" path="res://entities/Player.gd" id="2_crmgs"]
 [ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://assets/spritesheet.png" id="3_mr2xw"]
-[ext_resource type="Shader" path="res://assets/grid.gdshader" id="3_vcht0"]
-[ext_resource type="Script" path="res://entities/grid/Grid.gd" id="4_jpjyw"]
-[ext_resource type="Script" path="res://Common/StateMachine/StateMachine.gd" id="5_b2j2j"]
+[ext_resource type="Shader" uid="uid://c8qxs3nqajsbj" path="res://assets/grid.gdshader" id="3_vcht0"]
+[ext_resource type="Script" uid="uid://i5oethwq2ghi" path="res://entities/grid/Grid.gd" id="4_jpjyw"]
+[ext_resource type="Script" uid="uid://cfts740xp8dop" path="res://Common/StateMachine/StateMachine.gd" id="5_b2j2j"]
 [ext_resource type="PackedScene" uid="uid://cav1wbnrvn5ur" path="res://entities/UI/win_layer.tscn" id="6_x2xlu"]
 
 [sub_resource type="Resource" id="Resource_dqhsl"]
 script = ExtResource("2_crmgs")
 name = "joaozinho"
 color = 3
-turn = false
-lock = Vector2i(-1, -1)
 
 [sub_resource type="Resource" id="Resource_3fvy6"]
 script = ExtResource("2_crmgs")
 name = "pedrinho"
 color = 6
-turn = false
-lock = Vector2i(-1, -1)
 
 [sub_resource type="Resource" id="Resource_a0vyh"]
 script = ExtResource("2_crmgs")
 name = "pedrinho"
 color = 5
-turn = false
-lock = Vector2i(-1, -1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h85d3"]
 shader = ExtResource("3_vcht0")
@@ -120,7 +114,6 @@ func _state_input(event:InputEvent) -> void:
 					controller_ref.lock(pos, true)
 					controller_ref.pass_turn()
 					#print(tile.get_custom_data_by_layer_id(1))
-
 "
 
 [node name="DebugScene" type="Node2D"]
@@ -135,10 +128,10 @@ format = 2
 script = ExtResource("4_jpjyw")
 size = Vector2i(4, 4)
 
-[node name="base" type="TileMapLayer" parent="Grid"]
+[node name="locks" type="TileMapLayer" parent="Grid"]
 tile_set = SubResource("TileSet_bs6bt")
 
-[node name="locks" type="TileMapLayer" parent="Grid"]
+[node name="base" type="TileMapLayer" parent="Grid"]
 tile_set = SubResource("TileSet_bs6bt")
 
 [node name="GameStates" type="Node" parent="."]
