@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://v0luqdeibdni"]
+[gd_scene format=3 uid="uid://v0luqdeibdni"]
 
 [ext_resource type="Script" uid="uid://cei2q8refhgql" path="res://entities/Controller.gd" id="1_ri6u8"]
 [ext_resource type="Script" uid="uid://s2fwtgvnf4li" path="res://entities/Player.gd" id="2_crmgs"]
@@ -116,11 +116,11 @@ func _state_input(event:InputEvent) -> void:
 					#print(tile.get_custom_data_by_layer_id(1))
 "
 
-[node name="DebugScene" type="Node2D"]
+[node name="DebugScene" type="Node2D" unique_id=701476649]
 script = ExtResource("1_ri6u8")
 players = Array[ExtResource("2_crmgs")]([SubResource("Resource_dqhsl"), SubResource("Resource_3fvy6"), SubResource("Resource_a0vyh")])
 
-[node name="Grid" type="TileMap" parent="."]
+[node name="Grid" type="TileMap" parent="." unique_id=1606575379]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_h85d3")
 tile_set = SubResource("TileSet_bs6bt")
@@ -128,25 +128,25 @@ format = 2
 script = ExtResource("4_jpjyw")
 size = Vector2i(4, 4)
 
-[node name="locks" type="TileMapLayer" parent="Grid"]
+[node name="locks" type="TileMapLayer" parent="Grid" unique_id=2076961408]
 tile_set = SubResource("TileSet_bs6bt")
 
-[node name="base" type="TileMapLayer" parent="Grid"]
+[node name="base" type="TileMapLayer" parent="Grid" unique_id=1100631524]
 tile_set = SubResource("TileSet_bs6bt")
 
-[node name="GameStates" type="Node" parent="."]
+[node name="GameStates" type="Node" parent="." unique_id=676421871]
 unique_name_in_owner = true
 script = ExtResource("5_b2j2j")
 
-[node name="setup" type="Node" parent="GameStates"]
+[node name="setup" type="Node" parent="GameStates" unique_id=796507211]
 script = SubResource("GDScript_6s3yh")
 
-[node name="game" type="Node" parent="GameStates"]
+[node name="game" type="Node" parent="GameStates" unique_id=280501414]
 script = SubResource("GDScript_4epc7")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1588528973]
 
-[node name="UI" type="Control" parent="CanvasLayer"]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=444631551]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -156,15 +156,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="winLayer" parent="." instance=ExtResource("6_x2xlu")]
+[node name="winLayer" parent="." unique_id=813818486 instance=ExtResource("6_x2xlu")]
 unique_name_in_owner = true
 visible = false
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1072132115]
 unique_name_in_owner = true
 zoom = Vector2(0.98, 0.98)
 
-[node name="buttons" type="Control" parent="."]
+[node name="buttons" type="Control" parent="." unique_id=1138361993]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
