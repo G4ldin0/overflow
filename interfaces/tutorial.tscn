@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://c3a28y0nyunxc"]
+[gd_scene format=3 uid="uid://c3a28y0nyunxc"]
 
 [sub_resource type="GDScript" id="GDScript_leiwu"]
 script/source = "extends Control
@@ -9,7 +9,7 @@ func _on_go_back_pressed():
 	get_tree().change_scene_to_packed(HOME_MENU)
 "
 
-[node name="Tutorial" type="Control"]
+[node name="Tutorial" type="Control" unique_id=658111494]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,29 +18,36 @@ grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_leiwu")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="." unique_id=1147203872]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+anchors_preset = -1
+anchor_left = 0.36600003
+anchor_right = 0.634
+anchor_bottom = 0.136
+offset_left = -2.632019
+offset_right = 5.632019
+offset_bottom = 5.871994
 grow_horizontal = 2
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 16
 text = "TUTORIAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+resize_font_to_fit = true
+minimum_font_size = 12
+maximum_font_size = 100
 
-[node name="Label2" type="Label" parent="."]
+[node name="Label2" type="Label" parent="." unique_id=1618487224]
+custom_minimum_size = Vector2(500, 250)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -525.0
-offset_top = -218.0
-offset_right = 542.0
-offset_bottom = 299.375
+anchors_preset = -1
+anchor_left = 0.044000003
+anchor_top = 0.164
+anchor_right = 0.97
+anchor_bottom = 0.9620001
+offset_left = 0.31199646
+offset_top = -0.27200317
+offset_right = 0.5599365
+offset_bottom = -0.0010375977
 grow_horizontal = 2
 grow_vertical = 2
 text = "Para jogar este jogo, é necessário, ao menos, duas pessoas. Para isso, é preciso escolher o tamanho do mapa que desejam jogar, os nomes dos jogadores e quais cores querem usar.  
@@ -60,12 +67,17 @@ O jogo acaba quando só um dos jogadores tem blocos no mapa."
 horizontal_alignment = 1
 autowrap_mode = 2
 justification_flags = 42
+resize_font_to_fit = true
 
-[node name="goBack" type="Button" parent="."]
-layout_mode = 0
-offset_right = 64.0
-offset_bottom = 64.0
+[node name="goBack" type="Button" parent="." unique_id=2119351353]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.055555556
+anchor_bottom = 0.09876543
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "<"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="goBack" to="." method="_on_go_back_pressed"]

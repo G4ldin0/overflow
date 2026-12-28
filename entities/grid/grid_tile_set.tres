@@ -1,0 +1,50 @@
+[gd_resource type="TileSet" format=3 uid="uid://cj7qv8st1bj7a"]
+
+[ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://assets/spritesheet.png" id="1_6b4ka"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f66h8"]
+resource_name = "sprites"
+texture = ExtResource("1_6b4ka")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/custom_data_0 = 1
+2:0/0 = 0
+2:0/0/custom_data_0 = 2
+3:0/0 = 0
+3:0/0/custom_data_0 = 3
+4:0/0 = 0
+4:0/0/custom_data_0 = 4
+5:0/0 = 0
+5:0/0/custom_data_0 = 5
+6:0/0 = 0
+6:0/0/custom_data_0 = 6
+7:0/0 = 0
+7:0/0/custom_data_0 = 7
+8:0/0 = 0
+8:0/0/custom_data_0 = 8
+0:1/0 = 0
+0:1/0/custom_data_0 = -1
+1:1/0 = 0
+1:1/0/custom_data_0 = 1
+2:1/0 = 0
+2:1/0/custom_data_0 = 2
+3:1/0 = 0
+3:1/0/custom_data_0 = 3
+4:1/0 = 0
+4:1/0/custom_data_0 = 4
+5:1/0 = 0
+5:1/0/custom_data_0 = 5
+6:1/0 = 0
+6:1/0/custom_data_0 = 6
+7:1/0 = 0
+7:1/0/custom_data_0 = 7
+8:1/0 = 0
+8:1/0/custom_data_0 = 8
+
+[resource]
+tile_offset_axis = 1
+tile_size = Vector2i(128, 128)
+custom_data_layer_0/name = "id"
+custom_data_layer_0/type = 2
+sources/1 = SubResource("TileSetAtlasSource_f66h8")

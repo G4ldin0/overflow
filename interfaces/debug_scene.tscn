@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cei2q8refhgql" path="res://entities/Controller.gd" id="1_ri6u8"]
 [ext_resource type="Script" uid="uid://s2fwtgvnf4li" path="res://entities/Player.gd" id="2_crmgs"]
-[ext_resource type="Texture2D" uid="uid://teutvo8dhbx0" path="res://assets/spritesheet.png" id="3_mr2xw"]
 [ext_resource type="Shader" uid="uid://c8qxs3nqajsbj" path="res://assets/grid.gdshader" id="3_vcht0"]
 [ext_resource type="Script" uid="uid://i5oethwq2ghi" path="res://entities/grid/Grid.gd" id="4_jpjyw"]
 [ext_resource type="Script" uid="uid://cfts740xp8dop" path="res://Common/StateMachine/StateMachine.gd" id="5_b2j2j"]
+[ext_resource type="TileSet" uid="uid://cj7qv8st1bj7a" path="res://entities/grid/grid_tile_set.tres" id="5_drvd1"]
 [ext_resource type="PackedScene" uid="uid://cav1wbnrvn5ur" path="res://entities/UI/win_layer.tscn" id="6_x2xlu"]
 
 [sub_resource type="Resource" id="Resource_dqhsl"]
@@ -27,52 +27,9 @@ color = 5
 shader = ExtResource("3_vcht0")
 shader_parameter/size = Vector2(6, 6)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f66h8"]
-resource_name = "sprites"
-texture = ExtResource("3_mr2xw")
-texture_region_size = Vector2i(128, 128)
-0:0/0 = 0
-1:0/0 = 0
-1:0/0/custom_data_0 = 1
-2:0/0 = 0
-2:0/0/custom_data_0 = 2
-3:0/0 = 0
-3:0/0/custom_data_0 = 3
-4:0/0 = 0
-4:0/0/custom_data_0 = 4
-5:0/0 = 0
-5:0/0/custom_data_0 = 5
-6:0/0 = 0
-6:0/0/custom_data_0 = 6
-7:0/0 = 0
-7:0/0/custom_data_0 = 7
-8:0/0 = 0
-8:0/0/custom_data_0 = 8
-0:1/0 = 0
-0:1/0/custom_data_0 = -1
-1:1/0 = 0
-1:1/0/custom_data_0 = 1
-2:1/0 = 0
-2:1/0/custom_data_0 = 2
-3:1/0 = 0
-3:1/0/custom_data_0 = 3
-4:1/0 = 0
-4:1/0/custom_data_0 = 4
-5:1/0 = 0
-5:1/0/custom_data_0 = 5
-6:1/0 = 0
-6:1/0/custom_data_0 = 6
-7:1/0 = 0
-7:1/0/custom_data_0 = 7
-8:1/0 = 0
-8:1/0/custom_data_0 = 8
-
-[sub_resource type="TileSet" id="TileSet_bs6bt"]
-tile_offset_axis = 1
-tile_size = Vector2i(128, 128)
-custom_data_layer_0/name = "id"
-custom_data_layer_0/type = 2
-sources/1 = SubResource("TileSetAtlasSource_f66h8")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_drvd1"]
+shader = ExtResource("3_vcht0")
+shader_parameter/size = Vector2(0, 0)
 
 [sub_resource type="GDScript" id="GDScript_6s3yh"]
 resource_name = "setup_phase"
@@ -101,38 +58,38 @@ func _state_input(event:InputEvent) -> void:
 	if event is InputEventMouseButton  and event.is_pressed():
 		var pos := controller_ref.grid.local_to_map(controller_ref.grid.get_local_mouse_position())
 		
-		var tile := controller_ref.grid.get_cell_tile_data(0, pos)
-		if tile != null:
-			if controller_ref.grid.get_cell_tile_data(1, pos) == null:
-				if  controller_ref.grid.add_color(
-						pos, 
-						controller_ref.players[controller_ref.playerSelected].color, 
-						true):
-					if(controller_ref.players[controller_ref.playerSelected].lock != Vector2i(-1, -1)):
-						controller_ref.grid.add_color(controller_ref.players[controller_ref.playerSelected].lock, -1, true)
-						controller_ref.lock(controller_ref.players[controller_ref.playerSelected].lock, false)
-					controller_ref.lock(pos, true)
-					controller_ref.pass_turn()
-					#print(tile.get_custom_data_by_layer_id(1))
+		var tile:int = controller_ref.grid.tiles[pos.y][pos.x]
+		if tile == -1 or controller_ref.grid.get_cell_tile_data(1, pos) != null:
+			return
+		
+		controller_ref.grid.add_color(pos, controller_ref.players[controller_ref.playerSelected].color, tile == 0)
+		if tile == 0:
+			if(controller_ref.players[controller_ref.playerSelected].lock != Vector2i(-1, -1)):
+				controller_ref.grid.remove_color(controller_ref.players[controller_ref.playerSelected].lock, true)
+				controller_ref.lock(controller_ref.players[controller_ref.playerSelected].lock, false)
+			controller_ref.grid.add_color(pos, controller_ref.players[controller_ref.playerSelected].color, true)
+			controller_ref.lock(pos, true)
+			controller_ref.pass_turn()
+			#print(tile.get_custom_data_by_layer_id(1))
 "
 
 [node name="DebugScene" type="Node2D" unique_id=701476649]
 script = ExtResource("1_ri6u8")
 players = Array[ExtResource("2_crmgs")]([SubResource("Resource_dqhsl"), SubResource("Resource_3fvy6"), SubResource("Resource_a0vyh")])
 
-[node name="Grid" type="TileMap" parent="." unique_id=1606575379]
+[node name="Grid" type="Node2D" parent="." unique_id=75812992]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_h85d3")
-tile_set = SubResource("TileSet_bs6bt")
-format = 2
 script = ExtResource("4_jpjyw")
 size = Vector2i(4, 4)
-
-[node name="locks" type="TileMapLayer" parent="Grid" unique_id=2076961408]
-tile_set = SubResource("TileSet_bs6bt")
+tile_set = ExtResource("5_drvd1")
 
 [node name="base" type="TileMapLayer" parent="Grid" unique_id=1100631524]
-tile_set = SubResource("TileSet_bs6bt")
+material = SubResource("ShaderMaterial_drvd1")
+tile_set = ExtResource("5_drvd1")
+
+[node name="locks" type="TileMapLayer" parent="Grid" unique_id=2076961408]
+tile_set = ExtResource("5_drvd1")
 
 [node name="GameStates" type="Node" parent="." unique_id=676421871]
 unique_name_in_owner = true

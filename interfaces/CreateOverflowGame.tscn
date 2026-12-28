@@ -1,4 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://1ujh8m6qr0mf"]
+[gd_scene format=3 uid="uid://1ujh8m6qr0mf"]
 
 [sub_resource type="GDScript" id="GDScript_is2x3"]
 script/source = "extends Control
@@ -69,7 +69,7 @@ func _on_go_back_pressed():
 	get_tree().change_scene_to_packed(HOME_MENU)
 "
 
-[node name="CreateOverflowGame" type="Control"]
+[node name="CreateOverflowGame" type="Control" unique_id=33749187]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,7 +82,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = SubResource("GDScript_is2x3")
 
-[node name="title" type="Label" parent="."]
+[node name="title" type="Label" parent="." unique_id=1267583224]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -98,14 +98,14 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 96
 text = "OVERFLOW"
 
-[node name="Label" type="Label" parent="."]
-layout_mode = 2
+[node name="Label" type="Label" parent="." unique_id=1403024151]
+layout_mode = 0
 offset_left = 681.0
 offset_top = 312.5
 offset_right = 682.0
 offset_bottom = 335.5
 
-[node name="StartButton" type="Button" parent="."]
+[node name="StartButton" type="Button" parent="." unique_id=64216970]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -123,34 +123,40 @@ theme_override_font_sizes/font_size = 48
 text = "Começar jogo
 "
 
-[node name="HFlowContainer" type="HFlowContainer" parent="."]
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=1559284442]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 252.0
-offset_top = 66.5
-offset_right = -252.0
-offset_bottom = 142.5
+offset_left = 162.0
+offset_top = -23.0
+offset_right = -162.0
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="addPlayer" type="Button" parent="."]
+[node name="addPlayer" type="Button" parent="." unique_id=1621883267]
 custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-offset_left = 1116.0
-offset_top = 401.0
-offset_right = 1152.0
-offset_bottom = 456.0
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -27.5
+offset_bottom = 27.5
+grow_horizontal = 0
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 34
 text = "+"
 
-[node name="VFlowContainer" type="HFlowContainer" parent="."]
+[node name="VFlowContainer" type="HFlowContainer" parent="." unique_id=2143014847]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 1
 anchors_preset = 8
@@ -168,31 +174,31 @@ size_flags_horizontal = 0
 size_flags_vertical = 4
 alignment = 1
 
-[node name="Button3x3" type="Button" parent="VFlowContainer"]
+[node name="Button3x3" type="Button" parent="VFlowContainer" unique_id=755689060]
 layout_mode = 2
 text = "3x3"
 
-[node name="Button4x4" type="Button" parent="VFlowContainer"]
+[node name="Button4x4" type="Button" parent="VFlowContainer" unique_id=450562726]
 layout_mode = 2
 text = "4x4
 "
 
-[node name="Button4x5" type="Button" parent="VFlowContainer"]
+[node name="Button4x5" type="Button" parent="VFlowContainer" unique_id=1109042178]
 layout_mode = 2
 text = "5x5
 "
 
-[node name="Button6x6" type="Button" parent="VFlowContainer"]
+[node name="Button6x6" type="Button" parent="VFlowContainer" unique_id=1173811775]
 layout_mode = 2
 text = "6x6
 "
 
-[node name="Button7x7" type="Button" parent="VFlowContainer"]
+[node name="Button7x7" type="Button" parent="VFlowContainer" unique_id=1785298565]
 layout_mode = 2
 text = "7x7
 "
 
-[node name="gridLabel" type="Label" parent="."]
+[node name="gridLabel" type="Label" parent="." unique_id=1006581865]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -208,7 +214,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "escolha um tamanho de mapa"
 
-[node name="goBack" type="Button" parent="."]
+[node name="goBack" type="Button" parent="." unique_id=579271607]
 layout_mode = 0
 offset_right = 64.0
 offset_bottom = 64.0

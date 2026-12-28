@@ -3,7 +3,7 @@ extends Node2D
 
 @onready var win_layer = %winLayer
 
-@onready var grid:TileMap = %Grid
+@onready var grid:Grid = %Grid
 
 @onready var stateMachine:StateMachine = %GameStates
 
@@ -18,8 +18,8 @@ var disabledButton:Button
 @export var playerSelected:int = 0
 var turnos:int = 0
 
-func init_state(players: Array[PlayerRef], gridSize: Vector2i) -> void:
-	self.players = players
+func init_state(arg_players: Array[PlayerRef], gridSize: Vector2i) -> void:
+	players = arg_players
 	grid = get_node("Grid")
 	print(grid)
 	grid.size = gridSize
@@ -43,18 +43,19 @@ func _ready():
 			Vector2i(grid.size.x - 1, grid.size.y - 1),
 			]
 		for i in range(0, black_blocks):
-			var rand := randi() % 4
-			grid.add_color(black_blocks_locations[rand], 0, false)
+			var rand:int = randi() % 4
+			#grid.add_color(black_blocks_locations[rand], 0, false)
+			grid.remove_color(black_blocks_locations[rand], false)
 			print(black_blocks_locations.pop_at(rand))
 	
 	
 	for i in range (players.size()):
-		var newLabel := preload("res://entities/UI/player_label.tscn").instantiate()
+		var newLabel:= preload("res://entities/UI/player_label.tscn").instantiate()
 		#newLabel.playerName = "player %s" %(i+1)
 		#newLabel.color = players[i].color
 		#newLabel.active = i == playerSelected
 		players[i].uiRef = newLabel
-		players[i].numBlocks = floor((grid.size.x * grid.size.y) / players.size())
+		players[i].numBlocks = floor((grid.size.x * grid.size.y) / float(players.size()))
 		if i == playerSelected: players[i].turn = true
 		newLabel.playerRef = players[i]
 		ui.add_child(newLabel)
@@ -68,13 +69,13 @@ func _ready():
 		newLabel.position = Vector2(0, newLabel.size.y * i)
 		#newLabel.name = newLabel.playerName
 	
-	var tilesize := grid.tile_set.tile_size
+	var tilesize:Vector2i = grid.tile_set.tile_size
 	
 	# instancia os botões e dá as funções para eles
 	for i in range(grid.size.x):
 		var newButton1 := Button.new()
 		var newButton2 := Button.new()
-		var x := (tilesize.x / 2 - 16) + grid.position.x + (tilesize.x * i)
+		var x:float = (tilesize.x / 2.0 - 16) + grid.position.x + (tilesize.x * i)
 		newButton1.position = Vector2(x, grid.position.y - 48)
 		newButton1.size = Vector2(btnSize, btnSize)
 		newButton1.pressed.connect(
@@ -108,7 +109,7 @@ func _ready():
 		
 		var newButton1 := Button.new()
 		var newButton2 := Button.new()
-		var y := (tilesize.y / 2 - 16) + grid.position.y + (tilesize.y * i)
+		var y:float = (tilesize.y / 2.0 - 16) + grid.position.y + (tilesize.y * i)
 		newButton1.position = Vector2(grid.position.x - 48, y)
 		newButton1.size = Vector2(btnSize, btnSize)
 		newButton1.pressed.connect(
@@ -161,8 +162,6 @@ func pass_turn():
 	
 	players[playerSelected].uiRef.update_turn(true)
 	
-	for i in button_locks:
-		print(i)
 
 func _handle_setup_finished():
 	print('mapa cheio')
@@ -204,7 +203,7 @@ func lock(pos:Vector2i, activate:bool) -> void:
 		buttons_ref[2][pos.y].disabled = true
 		buttons_ref[3][pos.y].disabled = true
 	else:
-		players[playerSelected].lock = Vector2i(-1, -1)
+		players[playerSelected].lock = Vector2i(2, 1)
 		players[playerSelected].uiRef.takeLock.disabled = true
 		button_locks[0][pos.x] -= 1
 		
